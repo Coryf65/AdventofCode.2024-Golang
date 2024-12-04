@@ -57,7 +57,7 @@ func main() {
 	var rightNumbers []int
 	var distance []int
 
-	leftNumbers, rightNumbers = ReadFileContents("Day 1/inputs/day_1_input.txt")
+	leftNumbers, rightNumbers = ReadFileContents("Day1/inputs/day_1_input.txt")
 
 	// read in a list
 	// fmt.Print("\n\n")
