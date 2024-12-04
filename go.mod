@@ -1,3 +1,3 @@
-module example.com/greetings
+module cory/greetings
 
 go 1.21.2
