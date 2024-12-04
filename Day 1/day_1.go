@@ -51,7 +51,7 @@ func ReadFileContents(path string) ([]int, []int) {
 }
 
 func main() {
-	fmt.Println("Hello, World!")
+	fmt.Println("Puzzle for Day 1")
 
 	var leftNumbers []int
 	var rightNumbers []int
