@@ -1,9 +1,8 @@
 package main
 
 import (
+	"cory/greetings"
 	"fmt"
-
-	"example.com/greetings"
 )
 
 func main() {
