@@ -3,34 +3,74 @@ package main
 import (
 	"cory/fileReader"
 	"fmt"
-	"strings"
 )
 
 func main() {
-	fmt.Println("Puzzle for Day 2")
+	fmt.Println("-- Puzzle for Day 2 --")
 
 	var smallTest string = "Day2/inputs/sample_data.txt"
-	result := fileReader.ReadFileContents(smallTest)
+	//result := fileReader.ReadFileContentsToArray(smallTest)
+	result := fileReader.ReadFileContentsToArrayArray(smallTest)
 
 	// have the text file seperated by (line + \n)
-	fmt.Print(result)
-	fmt.Print("\n\n")
-	// now need to look at each number and know the up or down
-	// also by how much difference is it
-
-	// could use slices to go one by one? up to the length on the line?
-	Cory(result)
+	PartOne(result)
 }
 
-func Cory(data string) {
+func PartOne(data [][]int8) bool {
 
-	cleaned := strings.ReplaceAll(data, " ", "")
-	myslice := cleaned[0:2]
+	var previous int8 = 0
+	var previousIndex int = 0
+	var originalDirection string = ""
+	var direction string = ""
 
-	fmt.Println(myslice)
+	fmt.Print(data)
+	fmt.Print("\n\n")
 
-	// or i could looop until i hit a new line? then save stuff and move on?
-	for i := 0; i < len(cleaned); i++ {
-		fmt.Println("i: ", myslice[i])
+	fmt.Println("data length :", len(data))
+	fmt.Print("\n")
+
+	// or i could loop until i hit a new line? then save stuff and move on?
+	for i, report := range data {
+		// each report
+		fmt.Printf("i: %v data[i]: %v", i, data[i])
+		fmt.Print("\n\n")
+
+		// each element in report
+		for j, element := range report {
+			if j == 0 {
+				// skip first to compare next
+				continue
+			}
+
+			if j > 0 {
+				previousIndex = j - 1
+				previous = report[previousIndex]
+			}
+
+			fmt.Println("previous: ", previous)
+			fmt.Println("current: ", element)
+
+			if element == previous {
+				direction = "="
+				fmt.Println(direction)
+			}
+
+			if element < previous {
+				direction = "<"
+				fmt.Println(direction)
+			}
+
+			if element > previous {
+				direction = ">"
+				fmt.Println(direction)
+			}
+
+			if direction != originalDirection {
+				return false
+			}
+
+		}
+
+		fmt.Println("\n")
 	}
 }
