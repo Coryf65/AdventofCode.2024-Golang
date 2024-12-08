@@ -64,7 +64,7 @@ func ReadFileContentsToArray(path string) []string {
 }
 
 // Great example found online
-func ReadFileContentsToArrayArray(path string) [][]int8 {
+func ReadFileContentsToArrayArray(path string) [][]int {
 	f, err := os.Open(path)
 	if err != nil {
 		panic(fmt.Errorf("failed to open file: %w", err))
@@ -72,14 +72,14 @@ func ReadFileContentsToArrayArray(path string) [][]int8 {
 
 	defer f.Close()
 
-	reports := make([][]int8, 0, 1000)
+	reports := make([][]int, 0, 1000)
 
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {
 		t := sc.Text()
 		spl := strings.Split(t, " ")
 
-		report := make([]int8, len(spl))
+		report := make([]int, len(spl))
 
 		for i := 0; i < len(spl); i++ {
 			l, err := strconv.ParseInt(spl[i], 10, 8)
@@ -87,7 +87,7 @@ func ReadFileContentsToArrayArray(path string) [][]int8 {
 				panic(fmt.Errorf("failed to parse level in report: %w", err))
 			}
 
-			report[i] = int8(l)
+			report[i] = int(l)
 		}
 
 		reports = append(reports, report)
@@ -98,4 +98,11 @@ func ReadFileContentsToArrayArray(path string) [][]int8 {
 	}
 
 	return reports
+}
+
+func Diff(a int, b int) int {
+	if a < b {
+		return b - a
+	}
+	return a - b
 }

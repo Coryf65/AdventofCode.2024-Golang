@@ -16,9 +16,9 @@ func main() {
 	PartOne(result)
 }
 
-func PartOne(data [][]int8) {
+func PartOne(data [][]int) {
 
-	var previous int8 = 0
+	var previous int = 0
 	var previousIndex int = 0
 	var originalDirection string = ""
 	var direction string = ""
@@ -53,31 +53,23 @@ func PartOne(data [][]int8) {
 
 			if element == previous {
 				direction = "="
-				fmt.Println(direction, diff(element, previous))
+				fmt.Println(direction, Utils.Diff(element, previous))
 			}
 
 			if element < previous {
 				direction = "<"
-				fmt.Println(direction, diff(element, previous))
+				fmt.Println(direction, Utils.Diff(element, previous))
 			}
 
 			if element > previous {
 				direction = ">"
-				fmt.Println(direction, diff(element, previous))
+				fmt.Println(direction, Utils.Diff(element, previous))
 			}
 
 			if direction != originalDirection {
 				//return false
 				fmt.Println("\n - NOT SAME DIRECTION")
 			}
-
 		}
 	}
-}
-
-func diff(a int8, b int8) int8 {
-	if a < b {
-		return b - a
-	}
-	return a - b
 }
