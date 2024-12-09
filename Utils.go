@@ -106,3 +106,10 @@ func Diff(a int, b int) int {
 	}
 	return a - b
 }
+
+func PrintAnswer(answer string) {
+	fmt.Print("\n\n")
+	fmt.Print("************************\n")
+	fmt.Println("Answer: ", answer)
+	fmt.Print("************************\n")
+}
