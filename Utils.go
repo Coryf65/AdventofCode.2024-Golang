@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strconv"
 	"strings"
 )
 
@@ -63,43 +62,41 @@ func ReadFileContentsToArray(path string) []string {
 	return result
 }
 
-// Great example found online
-func ReadFileContentsToArrayArray(path string) [][]int {
-	f, err := os.Open(path)
+// reads the contents of a file and returns an array of arrays of strings, where each inner array represents a line in the file split by spaces
+// based on an example online: https://stackoverflow.com/questions/8757389/reading-a-file-into-a-two-dimensional-array-in-go
+func ReadFileContentsToArrayArray(path string) [][]string {
+	file, err := os.Open(path)
 	if err != nil {
 		panic(fmt.Errorf("failed to open file: %w", err))
 	}
 
-	defer f.Close()
+	defer file.Close()
 
-	reports := make([][]int, 0, 1000)
+	result := make([][]string, 0, 1000)
 
-	sc := bufio.NewScanner(f)
+	sc := bufio.NewScanner(file)
 	for sc.Scan() {
 		t := sc.Text()
 		spl := strings.Split(t, " ")
 
-		report := make([]int, len(spl))
+		report := make([]string, len(spl))
 
 		for i := 0; i < len(spl); i++ {
-			l, err := strconv.ParseInt(spl[i], 10, 8)
-			if err != nil {
-				panic(fmt.Errorf("failed to parse level in report: %w", err))
-			}
-
-			report[i] = int(l)
+			l := spl[i]
+			report[i] = l
 		}
 
-		reports = append(reports, report)
+		result = append(result, report)
 	}
 
 	if sc.Err() != nil {
-		panic(fmt.Errorf("failed to scan reports: %w", err))
+		panic(fmt.Errorf("failed to scan reports: %w", sc.Err()))
 	}
 
-	return reports
+	return result
 }
 
+// just a test
 func Diff(a int, b int) int {
 	if a < b {
 		return b - a
@@ -107,6 +104,7 @@ func Diff(a int, b int) int {
 	return a - b
 }
 
+// prints the answer in a nice format
 func PrintAnswer(answer string) {
 	fmt.Print("\n\n")
 	fmt.Print("************************\n")
