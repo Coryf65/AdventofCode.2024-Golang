@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -35,6 +36,7 @@ func ReadFileContentsToString(path string) string {
 	return result
 }
 
+// Reads file contents into a string array
 func ReadFileContentsToArray(path string) []string {
 	var result []string
 
@@ -52,6 +54,38 @@ func ReadFileContentsToArray(path string) []string {
 	// handle each line read
 	for scanner.Scan() {
 		result = append(result, scanner.Text())
+	}
+
+	// handle scanner errors
+	if err := scanner.Err(); err != nil {
+		log.Fatal(err)
+	}
+
+	return result
+}
+
+// Reads the file contents into a int array
+func ReadFileContentsToIntArray(path string) []int {
+	var result []int
+
+	content, err := os.Open(path)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer content.Close()
+
+	scanner := bufio.NewScanner(content)
+	//scanner.Split(bufio.ScanLines)
+
+	// handle each line read
+	for scanner.Scan() {
+		num, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			log.Fatal(err)
+		}
+		result = append(result, num)
 	}
 
 	// handle scanner errors
