@@ -21,7 +21,7 @@ func main() {
 	// [0 6 12 18] NorthWest to SouthEast diagonal
 	// [0 4 8 12] NorthEast to SouthWest Diagonal
 
-	var puzzleFile string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day4/inputs/sample_data.txt"
+	var puzzleFile string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day4/inputs/day_4_input.txt"
 	fileData := Utils.ReadFileContentsToArrayArray(puzzleFile)
 
 	var actual_answer int = 18
