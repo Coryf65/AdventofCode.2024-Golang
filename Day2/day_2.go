@@ -10,7 +10,7 @@ func main() {
 
 	var smallTest string = "/mnt/sda1/Code/_AdventofCode/AdventofCode.2024-Golang/Day2/inputs/puzzle_data.txt"
 	//var smallTest string = "Day2/inputs/sample_data.txt"
-	result := Utils.ReadFileContentsToArrayArray(smallTest)
+	result := Utils.ReadFileContentsToIntArrayArray(smallTest)
 
 	// have the text file seperated by (line + \n)
 	PartOne(result)
