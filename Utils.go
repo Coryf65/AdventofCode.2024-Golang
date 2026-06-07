@@ -83,14 +83,14 @@ func ReadFileContentsToIntArray(path string) []int {
 	for scanner.Scan() {
 		num, err := strconv.Atoi(scanner.Text())
 		if err != nil {
-			log.Fatal(err)
+			panic(fmt.Errorf("failed to convert string to int: %w", err))
 		}
 		result = append(result, num)
 	}
 
 	// handle scanner errors
 	if err := scanner.Err(); err != nil {
-		log.Fatal(err)
+		panic(fmt.Errorf("failed to scan file: %w", err))
 	}
 
 	return result
@@ -118,6 +118,43 @@ func ReadFileContentsToArrayArray(path string) [][]string {
 		for i := 0; i < len(spl); i++ {
 			l := spl[i]
 			report[i] = l
+		}
+
+		result = append(result, report)
+	}
+
+	if sc.Err() != nil {
+		panic(fmt.Errorf("failed to scan reports: %w", sc.Err()))
+	}
+
+	return result
+}
+
+// Read file contents into a 2D array of ints, where each inner array represents a line in the file split by spaces and converted to ints
+func ReadFileContentsToIntArrayArray(path string) [][]int {
+	file, err := os.Open(path)
+	if err != nil {
+		panic(fmt.Errorf("failed to open file: %w", err))
+	}
+
+	defer file.Close()
+
+	result := make([][]int, 0, 1000)
+
+	sc := bufio.NewScanner(file)
+	for sc.Scan() {
+		t := sc.Text()
+		spl := strings.Split(t, " ")
+
+		report := make([]int, len(spl))
+
+		for i := 0; i < len(spl); i++ {
+			l := spl[i]
+			num, err := strconv.Atoi(l)
+			if err != nil {
+				panic(fmt.Errorf("failed to convert string to int: %w", err))
+			}
+			report[i] = num
 		}
 
 		result = append(result, report)
