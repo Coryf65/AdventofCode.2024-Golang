@@ -9,6 +9,9 @@ import (
 	"strings"
 )
 
+// turns on more verbose logging for debugging purposes
+var isDebug bool = true
+
 func ReadFileContentsToString(path string) string {
 	var result string
 
@@ -181,4 +184,47 @@ func PrintAnswer(answer string) {
 	fmt.Print("************************\n")
 	fmt.Println("Answer: ", answer)
 	fmt.Print("************************\n")
+}
+
+// converts the text provided into an array of ints, and returns that new []int
+func ConvertToIntArray(text string) []int {
+
+	// 1. Split the string by the comma delimiter into a string slice
+	strSlice := strings.Split(text, ",")
+
+	// 2. Pre-allocate an int slice with the exact required capacity
+	intSlice := make([]int, 0, len(strSlice))
+
+	// 3. Loop through the strings and convert each to an int
+	for _, s := range strSlice {
+		// Trim any accidental whitespace around the numbers
+		trimmed := strings.TrimSpace(s)
+
+		num, err := strconv.Atoi(trimmed)
+		if err != nil {
+			fmt.Printf("Error converting %q: %v\n", s, err)
+			continue
+		}
+		intSlice = append(intSlice, num)
+	}
+
+	// Output the resulting int slice
+	if isDebug {
+		fmt.Printf("Type: %T, Value: %v\n", intSlice, intSlice)
+	}
+
+	return intSlice
+}
+
+// split the string by the separator, then return
+// (before = the text before the separator, after = the text after the separator, isFound = whether the separator was found)
+// example: (47|53) -> before = 47, after = 53, isFound = true
+func SplitString(s string, separator string) (int, int, bool) {
+	before, after, isFound := strings.Cut(s, separator)
+	if isDebug {
+		fmt.Printf("Cut(%q, %q) = %q, %q, %v\n", s, separator, before, after, isFound)
+	}
+	beforeInt, _ := strconv.Atoi(before)
+	afterInt, _ := strconv.Atoi(after)
+	return beforeInt, afterInt, isFound
 }

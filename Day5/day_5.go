@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
-	"strings"
 )
 
 var isDebug bool = true
@@ -19,17 +18,21 @@ func main() {
 	fmt.Println("-- Puzzle for Day 5 --")
 
 	var rules string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_rules.txt"
-	rulesData := Utils.ReadFileContentsToArray(rules)
+	rulesData := Utils.ReadFileContentsToArrayArray(rules)
 
-	//var updates string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_update.txt"
-	//updatesPart := Utils.ReadFileContentsToArray(updates)
+	var updates string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_update.txt"
+	updatesData := Utils.ReadFileContentsToArrayArray(updates)
 
 	//var actual_answer int = 143
 	var actual_answer int = 61
 
+	fmt.Println(rulesData)
+	fmt.Println(updatesData)
+
 	rulesPart := RulesDataToRules(rulesData)
-	//answer := PartOne(updatesPart, rulesPart) need to parse the update into an array of int arrays first
-	answer := PartOne([][]int{}, rulesPart)
+	//updatesPart := Utils.ConvertToIntArray(updatesData)
+
+	answer := PartOne([][]int{}, rulesPart) // need to parse the update into an array of int arrays first
 
 	if actual_answer == answer {
 		fmt.Println("\nCORRECT!!!!!")
@@ -118,30 +121,19 @@ func GetMiddleNumberFromSet(setToCheck []int) int {
 }
 
 // converts the rules raw data into a list of rules structs
-func RulesDataToRules(rulesData []string) []Rules {
+func RulesDataToRules(rulesData [][]string) []Rules {
 	result := []Rules{}
 
 	for i := 0; i < len(rulesData); i++ {
+		for j := 0; j < len(rulesData[i]); j++ {
+			thisNumber, after, _ := Utils.SplitString(rulesData[i][j], "|")
 
-		thisNumber, after, _ := SplitString(rulesData[i], "|")
-
-		report := Rules{
-			thisNumber: thisNumber,
-			after:      []int{after},
+			report := Rules{
+				thisNumber: thisNumber,
+				after:      []int{after},
+			}
+			result = append(result, report)
 		}
-		result = append(result, report)
 	}
 	return result
-}
-
-// split the string by the separator, then return
-// (before = the text before the separator, after = the text after the separator, isFound = whether the separator was found)
-func SplitString(s string, separator string) (int, int, bool) {
-	before, after, isFound := strings.Cut(s, separator)
-	if isDebug {
-		fmt.Printf("Cut(%q, %q) = %q, %q, %v\n", s, separator, before, after, isFound)
-	}
-	beforeInt, _ := strconv.Atoi(before)
-	afterInt, _ := strconv.Atoi(after)
-	return beforeInt, afterInt, isFound
 }
