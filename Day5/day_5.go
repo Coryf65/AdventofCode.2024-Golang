@@ -30,9 +30,16 @@ func main() {
 	fmt.Println(updatesData)
 
 	rulesPart := RulesDataToRules(rulesData)
-	//updatesPart := Utils.ConvertToIntArray(updatesData)
 
-	answer := PartOne([][]int{}, rulesPart) // need to parse the update into an array of int arrays first
+	var updatesPart [][]int
+	// loop for each update and convert it to an [][]int
+	for i := 0; i < len(updatesData); i++ {
+		for j := 0; j < len(updatesData[i]); j++ {
+			updatesPart = append(updatesPart, Utils.ConvertToIntArray(updatesData[i][j]))
+		}
+	}
+
+	answer := PartOne(updatesPart, rulesPart) // need to parse the update into an array of int arrays first
 
 	if actual_answer == answer {
 		fmt.Println("\nCORRECT!!!!!")
@@ -45,28 +52,15 @@ func main() {
 }
 
 func PartOne(updates [][]int, rulesInput []Rules) int {
-
 	result := 0
-
-	// sample_list_1 := []int{75, 47, 61, 53, 29}
-	// correct_order_1 := []int{75, 47, 61, 53, 29}
-
-	// example_1 := []Rules{
-	// 	{thisNumber: 75, after: []int{29, 53, 47, 61, 13}},
-	// 	{thisNumber: 47, after: []int{53, 13, 61, 29}},
-	// 	{thisNumber: 61, after: []int{13, 53, 29}},
-	// 	{thisNumber: 53, after: []int{29, 13}},
-	// 	{thisNumber: 29, after: []int{13}},
-	// }
 
 	// loop through each update set
 	for _, update := range updates {
 		fmt.Printf("checking update %d\n", update)
-		// setChecked := ValidateSet(update, rulesInput)
-		// middle_value := GetMiddleNumberFromSet(setChecked)
-		// result += middle_value
+		setChecked := ValidateSet(update, rulesInput)
+		middle_value := GetMiddleNumberFromSet(setChecked)
+		result += middle_value
 	}
-
 	return result
 }
 
@@ -124,6 +118,7 @@ func GetMiddleNumberFromSet(setToCheck []int) int {
 func RulesDataToRules(rulesData [][]string) []Rules {
 	result := []Rules{}
 
+	// works okay, need to now check all of one number and place all after numbers into the same struct distinctly
 	for i := 0; i < len(rulesData); i++ {
 		for j := 0; j < len(rulesData[i]); j++ {
 			thisNumber, after, _ := Utils.SplitString(rulesData[i][j], "|")
