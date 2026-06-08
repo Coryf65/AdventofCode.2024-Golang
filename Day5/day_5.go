@@ -92,6 +92,11 @@ func ValidateSet(setToCheck []int, rules []Rules) []int {
 				}
 				my_order = append(my_order, currentNumber)
 			}
+
+			// TODO: if the current number does not have any rules, add it to the numbers_noRules array
+			if !slices.Contains(rules., currentNumber) {
+				my_order = append(my_order, currentNumber)
+			}
 		}
 	}
 
@@ -118,17 +123,33 @@ func GetMiddleNumberFromSet(setToCheck []int) int {
 func RulesDataToRules(rulesData [][]string) []Rules {
 	result := []Rules{}
 
-	// works okay, need to now check all of one number and place all after numbers into the same struct distinctly
+	// use map to store and prevent dupes
+	rulesMap := make(map[int][]int)
+
 	for i := 0; i < len(rulesData); i++ {
 		for j := 0; j < len(rulesData[i]); j++ {
 			thisNumber, after, _ := Utils.SplitString(rulesData[i][j], "|")
 
-			report := Rules{
-				thisNumber: thisNumber,
-				after:      []int{after},
+			// check if the current number exists in the map
+			if afterList, exists := rulesMap[thisNumber]; exists {
+				// if it exists, add the after number to the existing list
+				rulesMap[thisNumber] = append(afterList, after)
+			} else {
+				// if it does not exist, create a new entry in the map
+				rulesMap[thisNumber] = []int{after}
 			}
-			result = append(result, report)
 		}
+
 	}
+
+	//TODO: works okay, need to now check all of one number and place all after numbers into the same struct distinctly
+	for thisNumber, afterList := range rulesMap {
+		report := Rules{
+			thisNumber: thisNumber,
+			after:      afterList,
+		}
+		result = append(result, report)
+	}
+
 	return result
 }
