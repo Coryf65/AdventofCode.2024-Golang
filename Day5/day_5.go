@@ -5,7 +5,10 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 )
+
+var isDebug bool = true
 
 type Rules struct {
 	thisNumber int
@@ -16,15 +19,17 @@ func main() {
 	fmt.Println("-- Puzzle for Day 5 --")
 
 	var rules string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_rules.txt"
-	rulesPart := Utils.ReadFileContentsToIntArray(rules)
+	rulesData := Utils.ReadFileContentsToArray(rules)
 
-	var updates string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_update.txt"
-	updatesPart := Utils.ReadFileContentsToIntArray(updates)
+	//var updates string = "/mnt/sdb1/Code/_AdventofCode/AdventofCode.2024-Golang/Day5/inputs/sample_update.txt"
+	//updatesPart := Utils.ReadFileContentsToArray(updates)
 
 	//var actual_answer int = 143
 	var actual_answer int = 61
 
-	answer := PartOne(updatesPart, rulesPart)
+	rulesPart := RulesDataToRules(rulesData)
+	//answer := PartOne(updatesPart, rulesPart) need to parse the update into an array of int arrays first
+	answer := PartOne([][]int{}, rulesPart)
 
 	if actual_answer == answer {
 		fmt.Println("\nCORRECT!!!!!")
@@ -36,7 +41,7 @@ func main() {
 	Utils.PrintAnswer(strconv.Itoa(answer))
 }
 
-func PartOne(updates []int, rulesInput []int) int {
+func PartOne(updates [][]int, rulesInput []Rules) int {
 
 	result := 0
 
@@ -53,14 +58,17 @@ func PartOne(updates []int, rulesInput []int) int {
 
 	// loop through each update set
 	for _, update := range updates {
-		middle_value := GetMiddleNumberFromSet(updates, rules)
-		result += middle_value
+		fmt.Printf("checking update %d\n", update)
+		// setChecked := ValidateSet(update, rulesInput)
+		// middle_value := GetMiddleNumberFromSet(setChecked)
+		// result += middle_value
 	}
 
 	return result
 }
 
-func GetMiddleNumberFromSet(setToCheck []int, rules []Rules) int {
+// validates if the set is in the correct order based on the rules, return the set if correct, otherwise return an empty array
+func ValidateSet(setToCheck []int, rules []Rules) []int {
 	my_order := []int{}
 
 	for i := 0; i < len(setToCheck); i++ {
@@ -78,9 +86,11 @@ func GetMiddleNumberFromSet(setToCheck []int, rules []Rules) int {
 					}
 
 					if current_index > after_index {
-						fmt.Printf("number %d should be before number %d\n", currentNumber, after_number)
+						if isDebug {
+							fmt.Printf("number %d should be before number %d\n", currentNumber, after_number)
+						}
 						// not in the correct order
-						return 0
+						return []int{}
 					}
 				}
 				my_order = append(my_order, currentNumber)
@@ -90,14 +100,48 @@ func GetMiddleNumberFromSet(setToCheck []int, rules []Rules) int {
 
 	if !slices.Equal(my_order, setToCheck) {
 		fmt.Printf("the order is not correct, found %v\n", my_order)
-		return 0
+		return []int{}
 	} else {
 		fmt.Printf("the order is correct, %v\n", my_order)
-		// todo: get the middle number of the correct order and return it as the answer
-
-		// get the middle number from the input array
-		middle_number := setToCheck[len(setToCheck)/2]
-		fmt.Printf("the middle number is %d\n", middle_number)
-		return middle_number
+		return setToCheck
 	}
+}
+
+// get the middle number of the set and return it as the answer
+func GetMiddleNumberFromSet(setToCheck []int) int {
+	// get the middle number from the input array
+	middle_number := setToCheck[len(setToCheck)/2]
+	if isDebug {
+		fmt.Printf("the middle number is %d\n", middle_number)
+	}
+	return middle_number
+}
+
+// converts the rules raw data into a list of rules structs
+func RulesDataToRules(rulesData []string) []Rules {
+	result := []Rules{}
+
+	for i := 0; i < len(rulesData); i++ {
+
+		thisNumber, after, _ := SplitString(rulesData[i], "|")
+
+		report := Rules{
+			thisNumber: thisNumber,
+			after:      []int{after},
+		}
+		result = append(result, report)
+	}
+	return result
+}
+
+// split the string by the separator, then return
+// (before = the text before the separator, after = the text after the separator, isFound = whether the separator was found)
+func SplitString(s string, separator string) (int, int, bool) {
+	before, after, isFound := strings.Cut(s, separator)
+	if isDebug {
+		fmt.Printf("Cut(%q, %q) = %q, %q, %v\n", s, separator, before, after, isFound)
+	}
+	beforeInt, _ := strconv.Atoi(before)
+	afterInt, _ := strconv.Atoi(after)
+	return beforeInt, afterInt, isFound
 }
