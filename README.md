@@ -1,5 +1,7 @@
 # Advent of Code 2024
 
+https://adventofcode.com/2024
+
 I am going to be learning GO! for this advent of code for fun.
 
 - Go [docs](https://go.dev/doc/)
